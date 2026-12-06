@@ -17,7 +17,7 @@ import {
   getRegistrationStatusLabel,
 } from '../../../../lib/schedule-utils';
 import { validateContentRelations } from '../../../../lib/validate-content';
-import { COMPANY_NAME } from '../../../../lib/site';
+import { COMPANY_NAME, ORGANIZATION, DEFAULT_ARTICLE_IMAGE, DEFAULT_EVENT_LOCATION } from '../../../../lib/site';
 
 type ScheduleEntry = CollectionEntry<'schedules'>;
 type TrainingEntry = CollectionEntry<'trainings'>;
@@ -159,9 +159,9 @@ const structuredData = {
         },
       }
     : {}),
-  ...(('organizer' as any) in data ? { organizer: data.organizer } : {}),
-  ...(('performer' as any) in data ? { performer: data.performer } : {}),
-  ...(('image' as any) in data ? { image: data.image } : {}),
+  ...(('organizer' as any) in data ? { organizer: data.organizer } : { organizer: DEFAULT_EVENT_LOCATION }),
+  ...(('performer' as any) in data ? { performer: data.performer } : { performer: ORGANIZATION }),
+  ...(('image' as any) in data ? { image: data.image } : { image: DEFAULT_ARTICLE_IMAGE }),
 };
 const safeStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
