@@ -159,6 +159,9 @@ const structuredData = {
         },
       }
     : {}),
+  ...(('organizer' as any) in data ? { organizer: data.organizer } : {}),
+  ...(('performer' as any) in data ? { performer: data.performer } : {}),
+  ...(('image' as any) in data ? { image: data.image } : {}),
 };
 const safeStructuredData = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
