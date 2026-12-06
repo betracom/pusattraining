@@ -70,7 +70,9 @@ export function trainingPageJsonLd({ training, schedules, blocks, canonicalUrl }
   const events = schedules.map((schedule) => {
     const data = schedule.data;
     const location = placeFromVenue(getScheduleVenue(schedule.data));
-    return {
+    // Build event with core required properties plus optional Schema.org fields.
+    // Fields not present in schedule.data are simply omitted.
+    const event: Record<string, unknown> = {
       '@type': 'Event',
       '@id': `${canonicalUrl}#event-${data.slug}`,
       name: data.title,
@@ -80,6 +82,13 @@ export function trainingPageJsonLd({ training, schedules, blocks, canonicalUrl }
       eventStatus: eventStatuses[data.status],
       ...(location ? { location } : {}),
     };
+    // Optional Schema.org Event fields — only added when the schedule data contains them
+    // Use bracket notation with type assertion to satisfy TypeScript structural checking.
+    if (('organizer' as any) in data) { ;(event as any).organizer = (data as any).organizer; }
+    if (('performer' as any) in data) { ;(event as any).performer = (data as any).performer; }
+    if (('image' as any) in data) { ;(event as any).image = (data as any).image; }
+    if (('offers' as any) in data) { ;(event as any).offers = (data as any).offers; }
+    return event;
   });
 
   const organization = {
