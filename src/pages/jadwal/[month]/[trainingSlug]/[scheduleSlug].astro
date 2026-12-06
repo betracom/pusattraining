@@ -158,7 +158,13 @@ const structuredData = {
               : 'https://schema.org/SoldOut',
         },
       }
-    : {}),
+    : {
+        offers: {
+          '@type': 'Offer',
+          url: data.sites?.main?.registrationUrl || canonicalUrl,
+          availability: 'https://schema.org/Unavailable',
+        },
+      }),
   ...(('organizer' as any) in data ? { organizer: data.organizer } : { organizer: DEFAULT_EVENT_LOCATION }),
   ...(('performer' as any) in data ? { performer: data.performer } : { performer: ORGANIZATION }),
   ...(('image' as any) in data ? { image: data.image } : { image: DEFAULT_ARTICLE_IMAGE }),
