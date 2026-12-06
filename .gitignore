@@ -165,3 +165,7 @@ Thumbs.db
 # Deployment adapters
 .vercel/
 .netlify/
+
+# Local deployment scripts
+scripts/backup-production.sh
+scripts/deploy-rsync.sh
